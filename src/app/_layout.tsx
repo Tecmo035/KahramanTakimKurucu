@@ -1,5 +1,11 @@
-import { Stack } from "expo-router";
+import { Stack } from 'expo-router';
+import { CharacterProvider } from '@/context/CharacterContext';
 
 export default function RootLayout() {
-  return <Stack />;
+  // Provider en dışta: içindeki bütün ekranlar karakter verisine ulaşabilir
+  return (
+    <CharacterProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </CharacterProvider>
+  );
 }
