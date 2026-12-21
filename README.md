@@ -1,56 +1,87 @@
-# Welcome to your Expo app 👋
+# Kahraman Takım Kurucu 🛡️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+DOT311 Mobil Uygulama Geliştirme I dersi için hazırladığım final projesi.
 
-## Get started
+Bu uygulamada internetten gelen kahraman karakterlerini inceleyip kendi takımımı kurabiliyorum. Karakterleri arayıp rollerine göre filtreleyebiliyor, detaylarına bakıp takıma ekleyebiliyorum. Takımın puanı otomatik hesaplanıyor ve uygulama kapansa bile takım kayıtlı kalıyor.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Ben kimim?
 
-2. Start the app
+- **Ad Soyad:** Muhammed Emin Coşkun
+- **Öğrenci No:** 241000110381
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Benim kuralım
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Hoca her öğrenciye numarasının son hanesine göre farklı bir kural verdi. Benim son hanem **1**, bu yüzden:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Takımıma en fazla **3** karakter alabiliyorum.
+- Ağırlıklı statım **power** (güç).
 
-## Get a fresh project
+Takım puanını şöyle hesaplıyorum:
 
-When you're ready, run:
+> takımdaki herkesin 4 stat toplamı + takımdakilerin power toplamı
+
+Mesela takımda Aelthos, Lyra ve Ignis varsa:
+
+| | Power | Defense | Magic | Speed | Toplam |
+|---|---|---|---|---|---|
+| Aelthos | 60 | 95 | 20 | 30 | 205 |
+| Lyra | 85 | 30 | 40 | 90 | 245 |
+| Ignis | 90 | 20 | 100 | 50 | 260 |
+| **Toplam** | **235** | | | | **710** |
+
+Takım puanı = 710 + 235 = **945**
+
+---
+
+## Uygulamada neler var?
+
+- **Karşılama ekranı:** [ ]
+- **Karakter listesi:** [ ]
+- **Karakter detayı:** [ ]
+- **Takımım:** [ ]
+
+---
+
+## Derste öğrendiklerimi nerede kullandım?
+
+- Karakterleri `useEffect` içinde `fetch` ile bir kere çekiyorum. Veri gelene kadar "Yükleniyor..." yazıyor, hata olursa "Tekrar Dene" butonu çıkıyor.
+- `Button`, `CharacterCard` ve `StatBar`'ı ayrı bileşen olarak yazdım, her yerde aynısını kullanıyorum.
+- [Liste, arama ve filtre]
+- [Ekranlar arası geçiş (Stack ve Tab)]
+- [Context ve AsyncStorage]
+
+---
+
+## Uğraştığım sorunlar
+
+- Hocanın verdiği verideki bazı görsellerin linki açılmıyordu. Veriyi elle değiştirmek yasak olduğu için görsel yüklenmezse kartta karakterin baş harfini gösterdim.
+- İlk kurulumda `npm install` hata verdi (`package-lock.json` bozulmuştu). Dosyayı silip baştan kurunca düzeldi.
+
+---
+
+## Tasarım
+
+Figma: [link]
+
+[Ekran görüntüleri buraya gelecek]
+
+---
+
+## Nasıl çalıştırılır?
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Sonra telefonda Expo Go ile QR kodu okutabilir ya da `w` tuşuna basıp tarayıcıda açabilirsiniz.
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Yapay zekâ kullanımı
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Projenin kodlarını Claude (yapay zekâ) yazdı ve projeye ekledi. Ben her adımda kodları inceledim, uygulamayı çalıştırıp kontrol ettim. Kurulumda çıkan hataları çözmek için Claude'dan yardım aldım.Bu README'yi tek başıma hazırladım.
