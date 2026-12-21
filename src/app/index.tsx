@@ -5,6 +5,9 @@ import { useCharacters } from '@/context/CharacterContext';
 import { Colors } from '@/constants/Colors';
 import Button from '@/components/Button';
 import CharacterCard from '@/components/CharacterCard';
+import StatBar from '@/components/StatBar';
+import { StatColors, StatLabels } from '@/constants/Colors';
+import type { Stats } from '@/types/character';
 
 export default function Index() {
   const { characters, loading, error, reload } = useCharacters();
@@ -35,6 +38,15 @@ export default function Index() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{characters.length} karakter yüklendi</Text>
+
+      {/* Bileşen denemesi: ilk karakterin statları */}
+      {characters.length > 0 && (
+        <View style={styles.stats}>
+          {(Object.keys(StatLabels) as (keyof Stats)[]).map((key) => (
+            <StatBar key={key} label={StatLabels[key]} value={characters[0].stats[key]} color={StatColors[key]} />
+          ))}
+        </View>
+      )}
       <FlatList
         data={characters}
         keyExtractor={(item) => String(item.id)}
@@ -52,4 +64,5 @@ const styles = StyleSheet.create({
   muted: { color: Colors.textMuted, marginTop: 12 },
   error: { color: Colors.danger, fontSize: 16, textAlign: 'center' },
   retry: { marginTop: 16 },
+  stats: { backgroundColor: Colors.card, borderRadius: 16, padding: 16, marginBottom: 16 },
 });

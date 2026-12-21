@@ -17,3 +17,18 @@ export const DifficultyColors: Record<string, string> = {
   Zor: '#f2772f', // turuncu
   'Çok Zor': '#e5484d', // kırmızı
 };
+
+// Stat barlarının renkleri ve ekranda görünen Türkçe adları
+export const StatColors = {
+  power: '#e5484d', // kırmızı
+  defense: '#3d8bf5', // mavi
+  magic: '#a35cf5', // mor
+  speed: '#2fbf71', // yeşil
+};
+
+export const StatLabels = {
+  power: 'Güç',
+  defense: 'Savunma',
+  magic: 'Büyü',
+  speed: 'Hız',
+};

@@ -1,5 +1,6 @@
 // Karakter listesindeki tek bir kart: görsel, ad, rol, renkli zorluk etiketi
 // ve karakter takımdaysa "Takımda" işareti.
+import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Character } from '@/types/character';
 import { Colors, DifficultyColors } from '@/constants/Colors';
@@ -13,10 +14,18 @@ type CharacterCardProps = {
 export default function CharacterCard({ character, inTeam = false, onPress }: CharacterCardProps) {
   // Zorluk rengini tablodan al; listede olmayan bir değer gelirse gri olsun
   const difficultyColor = DifficultyColors[character.difficulty] ?? Colors.textMuted;
+  // Verideki bazı görsel linkleri açılmıyor; açılmazsa baş harfi gösteren yedek kutu çizilir
+  const [imageFailed, setImageFailed] = useState(false);
 
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
-      <Image source={{ uri: character.image }} style={styles.image} />
+      {imageFailed ? (
+        <View style={[styles.image, styles.placeholder]}>
+          <Text style={styles.placeholderText}>{character.name.charAt(0)}</Text>
+        </View>
+      ) : (
+        <Image source={{ uri: character.image }} style={styles.image} onError={() => setImageFailed(true)} />
+      )}
 
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={1}>
@@ -53,6 +62,8 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.85 },
   image: { width: 72, height: 72, borderRadius: 12, backgroundColor: Colors.border },
+  placeholder: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: Colors.primary },
+  placeholderText: { color: Colors.primary, fontSize: 28, fontWeight: 'bold' },
   info: { flex: 1, marginLeft: 14, justifyContent: 'center' },
   name: { color: Colors.text, fontSize: 17, fontWeight: 'bold' },
   role: { color: Colors.textMuted, fontSize: 14, marginTop: 2 },
