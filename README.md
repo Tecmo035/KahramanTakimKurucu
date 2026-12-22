@@ -65,7 +65,7 @@ Takım puanı = 710 + 235 = **945**
 
 ## Tasarım
 
-Figma: [link]
+Figma: https://www.figma.com/design/a45R97l1ehGmZYrAY36GBy
 
 [Ekran görüntüleri buraya gelecek]
 
@@ -85,3 +85,4 @@ Sonra telefonda Expo Go ile QR kodu okutabilir ya da `w` tuşuna basıp tarayıc
 ## Yapay zekâ kullanımı
 
 Projenin kodlarını Claude (yapay zekâ) yazdı ve projeye ekledi. Ben her adımda kodları inceledim, uygulamayı çalıştırıp kontrol ettim. Kurulumda çıkan hataları çözmek için Claude'dan yardım aldım.Bu README'yi tek başıma hazırladım.
+     
