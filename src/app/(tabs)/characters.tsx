@@ -1,6 +1,7 @@
 // B. Karakter listesi: çekilen veri FlatList ile gösterilir.
 // Ada göre arama (TextInput) ve role göre filtre (Pressable) birlikte çalışır.
 import { useState } from 'react';
+import { router } from 'expo-router';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useCharacters } from '@/context/CharacterContext';
 import CharacterCard from '@/components/CharacterCard';
@@ -62,7 +63,13 @@ export default function Characters() {
       <FlatList
         data={filtered}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <CharacterCard character={item} />}
+        // Detay ekranına sadece id gönderiyoruz, karakterin kendisini değil
+        renderItem={({ item }) => (
+          <CharacterCard
+            character={item}
+            onPress={() => router.push({ pathname: '/character/[id]', params: { id: String(item.id) } })}
+          />
+        )}
         ListEmptyComponent={<Text style={styles.empty}>Bu aramaya uyan karakter yok.</Text>}
         contentContainerStyle={styles.list}
         keyboardShouldPersistTaps="handled" // klavye açıkken de karta tek dokunuş yetsin
