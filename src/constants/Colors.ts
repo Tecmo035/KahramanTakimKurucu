@@ -1,29 +1,39 @@
-// Uygulamanın renkleri tek yerde; bir rengi değiştirmek için sadece burayı düzenlemek yeterli
+// Uygulamanın 4 rengi (Figma'daki palet). Bir rengi değiştirmek için sadece burayı düzenlemek yeterli.
+const petrol = '#12454E';
+const acik = '#E9EFEC';
+const kiremit = '#C8402A';
+const hardal = '#F2B632';
+
 export const Colors = {
-  background: '#0f1020', // koyu lacivert arka plan
-  card: '#1b1d36', // kart arka planı
-  border: '#2c2f52', // kart kenarı
-  primary: '#f5b83d', // altın sarısı (butonlar, vurgu)
-  text: '#ffffff',
-  textMuted: '#a3a6c4', // ikincil yazı
-  danger: '#e5484d', // hata mesajı, "Çıkar" butonu
-  success: '#2fbf71', // "Takımda" işareti
+  background: acik, // ekran arka planı
+  band: petrol, // üst bantlar, görsel arkası
+  primary: kiremit, // ana butonlar
+  accent: hardal, // puan, baş harfler
+  text: petrol, // açık zemindeki yazı
+  textLight: acik, // koyu zemindeki yazı
+
+  // Paletin açık tonları (petrol ve kiremitin açık zemin üstündeki hâli)
+  textMuted: '#3A636A', // ikincil yazı
+  card: '#D8E1DF', // kart ve rol butonu zemini
+  track: '#CFDAD9', // stat barının boş kısmı
+  dangerSoft: '#E5DAD5', // "Çıkar" butonunun zemini
 };
 
 // Zorluk etiketinin renkleri (JSON'daki difficulty değerleri)
-export const DifficultyColors: Record<string, string> = {
-  Kolay: '#2fbf71', // yeşil
-  Orta: '#f5b83d', // altın
-  Zor: '#f2772f', // turuncu
-  'Çok Zor': '#e5484d', // kırmızı
+type BadgeColor = { background: string; text: string; border: string };
+export const DifficultyColors: Record<string, BadgeColor> = {
+  Kolay: { background: 'transparent', text: petrol, border: petrol },
+  Orta: { background: hardal, text: petrol, border: hardal },
+  Zor: { background: kiremit, text: acik, border: kiremit },
+  'Çok Zor': { background: petrol, text: acik, border: petrol },
 };
 
 // Stat barlarının renkleri ve ekranda görünen Türkçe adları
 export const StatColors = {
-  power: '#e5484d', // kırmızı
-  defense: '#3d8bf5', // mavi
-  magic: '#a35cf5', // mor
-  speed: '#2fbf71', // yeşil
+  power: kiremit,
+  defense: petrol,
+  magic: hardal,
+  speed: '#7E9A9D', // petrolün açık tonu
 };
 
 export const StatLabels = {

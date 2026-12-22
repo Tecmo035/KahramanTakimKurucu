@@ -1,11 +1,32 @@
+// Ana gezinme: Stack. Karşılama → sekmeler (Karakterler, Takımım).
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { CharacterProvider } from '@/context/CharacterContext';
+import { Colors } from '@/constants/Colors';
 
 export default function RootLayout() {
+  // Başlık yazı tipi yüklenene kadar bekle; yüklenemezse uygulama yine açılsın
+  const [fontsLoaded, fontError] = useFonts({
+    BarlowCondensed_700Bold: require('@/assets/fonts/BarlowCondensed_700Bold.ttf'),
+    BarlowCondensed_800ExtraBold: require('@/assets/fonts/BarlowCondensed_800ExtraBold.ttf'),
+  });
+  if (!fontsLoaded && !fontError) return null;
+
   // Provider en dışta: içindeki bütün ekranlar karakter verisine ulaşabilir
   return (
     <CharacterProvider>
-      <Stack screenOptions={{ headerShown: false }} />
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: 'slide_from_right', // ekranlar sağdan yumuşakça kayarak açılır
+          contentStyle: { backgroundColor: Colors.background },
+        }}
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+      </Stack>
     </CharacterProvider>
   );
 }
