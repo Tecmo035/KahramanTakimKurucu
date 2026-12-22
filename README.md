@@ -67,7 +67,15 @@ Takım puanı = 710 + 235 = **945**
 
 Figma: https://www.figma.com/design/a45R97l1ehGmZYrAY36GBy
 
-[Ekran görüntüleri buraya gelecek]
+### Figma ekranları
+
+| Karşılama | Karakter Listesi | Karakter Detay |
+|---|---|---|
+| <img src="docs/figma/1-karsilama.png" width="220"> | <img src="docs/figma/2-liste.png" width="220"> | <img src="docs/figma/3-detay.png" width="220"> |
+
+| Takım Dolu | Takımım | Takımım (boş) |
+|---|---|---|
+| <img src="docs/figma/4-detay-takim-dolu.png" width="220"> | <img src="docs/figma/5-takimim.png" width="220"> | <img src="docs/figma/6-takimim-bos.png" width="220"> |
 
 ---
 
