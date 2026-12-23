@@ -3,6 +3,7 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { CharacterProvider } from '@/context/CharacterContext';
+import { TeamProvider } from '@/context/TeamContext';
 import { Colors } from '@/constants/Colors';
 
 export default function RootLayout() {
@@ -13,21 +14,23 @@ export default function RootLayout() {
   });
   if (!fontsLoaded && !fontError) return null;
 
-  // Provider en dışta: içindeki bütün ekranlar karakter verisine ulaşabilir
+  // Provider'lar en dışta: içindeki bütün ekranlar karakter ve takım verisine ulaşabilir
   return (
     <CharacterProvider>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          animation: 'slide_from_right', // ekranlar sağdan yumuşakça kayarak açılır
-          contentStyle: { backgroundColor: Colors.background },
-        }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
-        <Stack.Screen name="character/[id]" />
-      </Stack>
+      <TeamProvider>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: 'slide_from_right', // ekranlar sağdan yumuşakça kayarak açılır
+            contentStyle: { backgroundColor: Colors.background },
+          }}
+        >
+          <Stack.Screen name="index" />
+          <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
+          <Stack.Screen name="character/[id]" />
+        </Stack>
+      </TeamProvider>
     </CharacterProvider>
   );
 }
