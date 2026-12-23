@@ -4,10 +4,12 @@ import { useState } from 'react';
 import { router } from 'expo-router';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useCharacters } from '@/context/CharacterContext';
+import { useTeam } from '@/context/TeamContext';
 import CharacterCard from '@/components/CharacterCard';
 import LoadStatus from '@/components/LoadStatus';
 import ScreenHeader from '@/components/ScreenHeader';
 import { Colors } from '@/constants/Colors';
+import { TEAM_CAPACITY } from '@/constants/teamRule';
 
 const ALL = 'Tümü';
 
@@ -18,6 +20,7 @@ function normalize(text: string) {
 
 export default function Characters() {
   const { characters, loading, error } = useCharacters();
+  const { teamIds, isInTeam } = useTeam();
   const [search, setSearch] = useState(''); // arama kutusundaki yazı
   const [role, setRole] = useState(ALL); // seçili rol butonu
 
@@ -35,7 +38,7 @@ export default function Characters() {
 
   return (
     <View style={styles.container}>
-      <ScreenHeader title="Karakterler" info={`${filtered.length} karakter`}>
+      <ScreenHeader title="Karakterler" info={`Takım ${teamIds.length}/${TEAM_CAPACITY}`}>
         <TextInput
           style={styles.search}
           value={search}
@@ -67,6 +70,7 @@ export default function Characters() {
         renderItem={({ item }) => (
           <CharacterCard
             character={item}
+            inTeam={isInTeam(item.id)}
             onPress={() => router.push({ pathname: '/character/[id]', params: { id: String(item.id) } })}
           />
         )}

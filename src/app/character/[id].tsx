@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCharacters } from '@/context/CharacterContext';
+import { useTeam } from '@/context/TeamContext';
 import type { Stats } from '@/types/character';
 import Button from '@/components/Button';
 import CharacterImage from '@/components/CharacterImage';
@@ -12,12 +13,14 @@ import LoadStatus from '@/components/LoadStatus';
 import StatBar from '@/components/StatBar';
 import { Colors, StatColors, StatLabels } from '@/constants/Colors';
 import { Fonts } from '@/constants/Fonts';
+import { TEAM_CAPACITY } from '@/constants/teamRule';
 
 const STATS: (keyof Stats)[] = ['power', 'defense', 'magic', 'speed'];
 
 export default function CharacterDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { characters, loading, error } = useCharacters();
+  const { teamIds, isFull, isInTeam, addToTeam, removeFromTeam } = useTeam();
   const insets = useSafeAreaInsets();
 
   // Önceki ekran varsa ona dön; ekran doğrudan açıldıysa listeye git
@@ -37,9 +40,19 @@ export default function CharacterDetail() {
     );
   }
 
+  // Üç durum: takımda → Çıkar, takım dolu → pasif buton, yer var → Ekle
+  let teamButton;
+  if (isInTeam(character.id)) {
+    teamButton = <Button title="Takımdan Çıkar" variant="danger" onPress={() => removeFromTeam(character.id)} />;
+  } else if (isFull) {
+    teamButton = <Button title={`Takım dolu (${teamIds.length}/${TEAM_CAPACITY})`} disabled onPress={() => {}} />;
+  } else {
+    teamButton = <Button title="Takıma Ekle" onPress={() => addToTeam(character.id)} />;
+  }
+
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
+      <ScrollView style={styles.scroll}>
         <View style={styles.image}>
           <CharacterImage character={character} letterSize={190} />
         </View>
@@ -61,6 +74,9 @@ export default function CharacterDetail() {
         </View>
       </ScrollView>
 
+      {/* Buton hep ekranın altında durur, içerikle birlikte kaymaz */}
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 20 }]}>{teamButton}</View>
+
       <Pressable onPress={goBack} hitSlop={12} style={[styles.back, { top: insets.top + 12 }]}>
         <Text style={styles.backText}>‹ Geri</Text>
       </Pressable>
@@ -70,6 +86,8 @@ export default function CharacterDetail() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
+  scroll: { flex: 1 },
+  footer: { paddingHorizontal: 20, paddingTop: 12 },
   notFound: { flex: 1, backgroundColor: Colors.background, alignItems: 'center', justifyContent: 'center', gap: 16 },
   image: { height: 300, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden' },
   // Fotoğrafın üstünde de okunsun diye geri butonunun koyu zemini var
