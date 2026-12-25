@@ -1,6 +1,6 @@
 // A. Karşılama ekranı: arma, uygulamanın adı ve "Takımını Kur" butonu.
 import { router } from 'expo-router';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Button from '@/components/Button';
 import { Colors } from '@/constants/Colors';
@@ -10,11 +10,14 @@ const arma = require('@/assets/images/arma.png');
 
 export default function Welcome() {
   const insets = useSafeAreaInsets();
+  // Arma ekran yüksekliğine göre boyutlanır; küçük telefonda başlığın altına girmesin
+  const { height } = useWindowDimensions();
+  const armaHeight = Math.min(384, height * 0.42);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 32 }]}>
       {/* Arka plandaki büyük arma, sağdan taşar */}
-      <Image source={arma} style={[styles.background, { top: insets.top + 24 }]} resizeMode="contain" />
+      <Image source={arma} style={[styles.background, { top: insets.top + 24, height: armaHeight, width: armaHeight / 1.2 }]} resizeMode="contain" />
 
       {/* Küçük logo */}
       <View style={styles.logo}>
@@ -34,7 +37,7 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.band, paddingHorizontal: 24, justifyContent: 'space-between', overflow: 'hidden' },
-  background: { position: 'absolute', right: -70, width: 320, height: 384 },
+  background: { position: 'absolute', right: -70 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   logoImage: { width: 28, height: 34 },
   logoText: { color: Colors.textLight, fontSize: 24, fontFamily: Fonts.headingBold },

@@ -1,7 +1,7 @@
 // C. Karakter detayı. Bu ekrana adresle yalnızca id gelir (örn. /character/3);
 // karakter, daha önce çekilmiş veri içinden bulunur, yeni istek atılmaz.
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCharacters } from '@/context/CharacterContext';
 import { useTeam } from '@/context/TeamContext';
@@ -22,6 +22,9 @@ export default function CharacterDetail() {
   const { characters, loading, error } = useCharacters();
   const { teamIds, isFull, isInTeam, addToTeam, removeFromTeam } = useTeam();
   const insets = useSafeAreaInsets();
+  // Küçük telefonda görsel ekranın çoğunu kaplamasın
+  const { height } = useWindowDimensions();
+  const imageHeight = Math.min(300, height * 0.36);
 
   // Önceki ekran varsa ona dön; ekran doğrudan açıldıysa listeye git
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/characters'));
@@ -53,8 +56,8 @@ export default function CharacterDetail() {
   return (
     <View style={styles.container}>
       <ScrollView style={styles.scroll}>
-        <View style={styles.image}>
-          <CharacterImage character={character} letterSize={190} />
+        <View style={[styles.image, { height: imageHeight }]}>
+          <CharacterImage character={character} letterSize={imageHeight * 0.63} />
         </View>
 
         <View style={styles.content}>
@@ -89,7 +92,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   footer: { paddingHorizontal: 20, paddingTop: 12 },
   notFound: { flex: 1, backgroundColor: Colors.background, alignItems: 'center', justifyContent: 'center', gap: 16 },
-  image: { height: 300, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden' },
+  image: { borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden' },
   // Fotoğrafın üstünde de okunsun diye geri butonunun koyu zemini var
   back: { position: 'absolute', left: 16, backgroundColor: Colors.band, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
   backText: { color: Colors.textLight, fontSize: 16, fontWeight: 'bold' },

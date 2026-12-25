@@ -1,5 +1,6 @@
 // Veri henüz hazır değilken gösterilen ekran:
 // yüklenirken dönen gösterge, hata olursa mesaj ve "Tekrar Dene" butonu.
+import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useCharacters } from '@/context/CharacterContext';
 import { Colors } from '@/constants/Colors';
@@ -10,6 +11,8 @@ export default function LoadStatus() {
 
   return (
     <View style={styles.center}>
+      {/* Zemin açık renk olduğu için saat ve pil yazıları koyu görünsün */}
+      <StatusBar style="dark" />
       {error ? (
         <>
           <Text style={styles.text}>{error}</Text>

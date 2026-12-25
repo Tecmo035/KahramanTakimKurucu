@@ -21,7 +21,7 @@ export default function CharacterCard({ character, inTeam = false, onPress }: Ch
       </View>
 
       <View style={styles.info}>
-        <Text style={styles.name} numberOfLines={1}>
+        <Text style={styles.name} numberOfLines={2}>
           {character.name}
         </Text>
         <View style={styles.row}>
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.75 },
   image: { width: 84, height: 84 },
   info: { flex: 1, marginLeft: 14, gap: 4 },
-  name: { color: Colors.text, fontSize: 21, fontFamily: Fonts.headingBold },
+  name: { color: Colors.text, fontSize: 21, lineHeight: 24, fontFamily: Fonts.headingBold },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   role: { color: Colors.textMuted, fontSize: 14 },
   team: { color: Colors.text, fontSize: 13, fontWeight: 'bold', marginLeft: 8 },
