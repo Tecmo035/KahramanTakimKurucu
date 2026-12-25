@@ -39,10 +39,10 @@ Takım puanı = 710 + 235 = **945**
 
 ## Uygulamada neler var?
 
-- **Karşılama ekranı:** [ ]
-- **Karakter listesi:** [ ]
-- **Karakter detayı:** [ ]
-- **Takımım:** [ ]
+- **Karşılama ekranı:** Uygulamanın arması, adı ve "Takımını Kur" butonu var.
+- **Karakter listesi:** Karakterler kart olarak listeleniyor. Ada göre arama ve role göre filtre birlikte çalışıyor, takımdakilerde "Takımda" yazıyor.
+- **Karakter detayı:** Görsel, açıklama ve renkli stat barları var. Buradan takıma ekleyip çıkarıyorum, takım doluysa buton pasif oluyor.
+- **Takımım:** Takımdaki karakterler, "Çıkar" butonları ve takım puanı görünüyor. Takım boşsa mesaj çıkıyor.
 
 ---
 
@@ -50,9 +50,9 @@ Takım puanı = 710 + 235 = **945**
 
 - Karakterleri `useEffect` içinde `fetch` ile bir kere çekiyorum. Veri gelene kadar "Yükleniyor..." yazıyor, hata olursa "Tekrar Dene" butonu çıkıyor.
 - `Button`, `CharacterCard` ve `StatBar`'ı ayrı bileşen olarak yazdım, her yerde aynısını kullanıyorum.
-- [Liste, arama ve filtre]
-- [Ekranlar arası geçiş (Stack ve Tab)]
-- [Context ve AsyncStorage]
+- Listeyi `FlatList` ile gösteriyorum. Arama için `TextInput`, rol butonları için `Pressable` kullandım.
+- Karşılama ve detay ekranı Stack ile, Karakterler ve Takımım sekmeleri Tab ile açılıyor. Detaya sadece `id` gönderiyorum.
+- Takımı Context ile bütün ekranlarda ortak kullanıyorum, AsyncStorage ile kaydediyorum.
 
 ---
 
@@ -76,7 +76,15 @@ Figma: https://www.figma.com/design/a45R97l1ehGmZYrAY36GBy
 | Takım Dolu | Takımım | Takımım (boş) |
 |---|---|---|
 | <img src="docs/figma/4-detay-takim-dolu.png" width="220"> | <img src="docs/figma/5-takimim.png" width="220"> | <img src="docs/figma/6-takimim-bos.png" width="220"> |
+### Uygulama ekranları
 
+| Karşılama | Karakter Listesi | Karakter Detay |
+|---|---|---|
+| <img src="docs/uygulama/1-karsilama.png" width="220"> | <img src="docs/uygulama/2-liste.png" width="220"> | <img src="docs/uygulama/3-detay.png" width="220"> |
+
+| Takım Dolu | Takımım | Takımım (boş) |
+|---|---|---|
+| <img src="docs/uygulama/4-detay-takim-dolu.png" width="220"> | <img src="docs/uygulama/5-takimim.png" width="220"> | <img src="docs/uygulama/6-takimim-bos.png" width="220"> |
 ---
 
 ## Nasıl çalıştırılır?
